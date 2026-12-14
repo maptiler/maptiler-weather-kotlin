@@ -669,6 +669,34 @@ class MTWeatherLayerTest {
     }
 
     @Test
+    fun testWindLayerColorRangeAndRenderTrailsSerialization() {
+        val layer =
+            MTWindLayer("wind-color-range")
+                .colorMinKph(10.0)
+                .colorMaxKph(80.0)
+                .renderTrails(false)
+
+        assertEquals(10.0, layer.colorMinKph ?: 0.0, 0.0)
+        assertEquals(80.0, layer.colorMaxKph ?: 0.0, 0.0)
+        assertEquals(false, layer.renderTrails)
+
+        val js = AddWeatherLayer(layer).toJS()
+        assertTrue(js.contains("\"colorMinKph\":10.0"))
+        assertTrue(js.contains("\"colorMaxKph\":80.0"))
+        assertTrue(js.contains("\"renderTrails\":false"))
+        assertTrue(js.contains("new weatherNS.WindLayer(options)"))
+    }
+
+    @Test
+    fun testWindLayerOmitsUnsetColorRangeAndRenderTrails() {
+        val js = AddWeatherLayer(MTWindLayer("wind-defaults")).toJS()
+
+        assertFalse(js.contains("\"colorMinKph\":"))
+        assertFalse(js.contains("\"colorMaxKph\":"))
+        assertFalse(js.contains("\"renderTrails\":"))
+    }
+
+    @Test
     fun testAddWeatherLayerForwardsTickOnlyWithListener() {
         val layer = MTTemperatureLayer(identifier = "test-tick-forwarding")
 

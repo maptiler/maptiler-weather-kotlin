@@ -78,6 +78,11 @@ android {
         compose = true
     }
 
+    androidResources {
+        // Source maps are kept in the repo for debugging only, not shipped in the AAR.
+        ignoreAssetsPatterns += "!*.map"
+    }
+
     publishing {
         singleVariant("release") {
             withSourcesJar()
