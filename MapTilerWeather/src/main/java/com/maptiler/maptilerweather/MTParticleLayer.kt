@@ -106,6 +106,24 @@ open class MTParticleLayer() : MTTileLayer("MapTiler ParticleLayer", "") {
     @SerialName("fastIsLarger")
     var fastIsLarger: Boolean? = false
 
+    /**
+     * Whether the particles render trails. Turning it off is useful for debugging. Defaults to true.
+     */
+    @SerialName("renderTrails")
+    var renderTrails: Boolean? = null
+
+    /**
+     * Backing field of [MTWindLayer.colorMinKph], declared here so it is part of the serialized options.
+     */
+    @SerialName("colorMinKph")
+    internal var windColorMinKph: Double? = null
+
+    /**
+     * Backing field of [MTWindLayer.colorMaxKph], declared here so it is part of the serialized options.
+     */
+    @SerialName("colorMaxKph")
+    internal var windColorMaxKph: Double? = null
+
     // MARK: - DSL Modifiers
 
     override fun opacity(value: Double): MTParticleLayer = super.opacity(value) as MTParticleLayer
@@ -203,6 +221,14 @@ open class MTParticleLayer() : MTTileLayer("MapTiler ParticleLayer", "") {
      */
     open fun fastIsLarger(value: Boolean): MTParticleLayer {
         this.fastIsLarger = value
+        return this
+    }
+
+    /**
+     * Modifier. Sets the renderTrails.
+     */
+    open fun renderTrails(value: Boolean): MTParticleLayer {
+        this.renderTrails = value
         return this
     }
 

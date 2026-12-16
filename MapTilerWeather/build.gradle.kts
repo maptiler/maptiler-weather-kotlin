@@ -34,7 +34,7 @@ tasks.preBuild {
 
 // Library coordinates
 group = "com.maptiler"
-version = "1.0.1"
+version = "1.1.0"
 
 android {
     namespace = "com.maptiler.maptilerweather"
@@ -76,6 +76,11 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    androidResources {
+        // Source maps are kept in the repo for debugging only, not shipped in the AAR.
+        ignoreAssetsPatterns += "!*.map"
     }
 
     publishing {

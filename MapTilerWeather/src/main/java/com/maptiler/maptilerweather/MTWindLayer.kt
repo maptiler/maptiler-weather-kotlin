@@ -25,6 +25,28 @@ class MTWindLayer(
         get() = "WindLayer"
 
     /**
+     * Wind speed (km/h) at or below which particles use [color]. Must be >= 0.
+     *
+     * Between [colorMinKph] and [colorMaxKph] the particle color interpolates linearly. Defaults to 0.
+     */
+    var colorMinKph: Double?
+        get() = windColorMinKph
+        set(value) {
+            windColorMinKph = value
+        }
+
+    /**
+     * Wind speed (km/h) at or above which particles use [fastColor].
+     *
+     * Must be >= [colorMinKph]. Defaults to 144 (40 m/s).
+     */
+    var colorMaxKph: Double?
+        get() = windColorMaxKph
+        set(value) {
+            windColorMaxKph = value
+        }
+
+    /**
      * Picks wind data at a specific location.
      *
      * @param lng Longitude.
@@ -85,6 +107,24 @@ class MTWindLayer(
     override fun speed(value: Double): MTWindLayer = super.speed(value) as MTWindLayer
 
     override fun fastIsLarger(value: Boolean): MTWindLayer = super.fastIsLarger(value) as MTWindLayer
+
+    override fun renderTrails(value: Boolean): MTWindLayer = super.renderTrails(value) as MTWindLayer
+
+    /**
+     * Modifier. Sets the colorMinKph.
+     */
+    fun colorMinKph(value: Double): MTWindLayer {
+        this.colorMinKph = value
+        return this
+    }
+
+    /**
+     * Modifier. Sets the colorMaxKph.
+     */
+    fun colorMaxKph(value: Double): MTWindLayer {
+        this.colorMaxKph = value
+        return this
+    }
 }
 
 /**

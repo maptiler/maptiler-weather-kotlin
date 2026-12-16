@@ -41,6 +41,8 @@ fun WindCustomizationExample() {
             .opacity(0.85)
             .color(MTRGBAColor(255, 255, 255, 200))
             .fastColor(MTRGBAColor(255, 80, 80, 255))
+            .colorMinKph(29.0)
+            .colorMaxKph(30.0)
     }
 
     val options = remember {
